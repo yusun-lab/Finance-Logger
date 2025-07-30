@@ -1,11 +1,36 @@
-const character = 'luigi';
+// arrays
+let names = ['luigi', 'mario', 'yoshi'];
+// names = 'hello'; // This will cause an error because 'names' is expected to be an array
+names.push('ryu');
+// names.push(3);
+// names[0] = 5; 
 
-console.log(character); 
+let numbers = [10, 20, 30, 40, 50];
+numbers.push(60);
+// numbers.push('shaun'); 
+// numbers[1] = 'shaun'; 
 
-const inputs = document.querySelectorAll('input');
+let mixed = ['hello', 42, true, { name: 'Alice' }];
+mixed.push('ryu');
+mixed.push(100);
+mixed.push(false);
 
-console.log(inputs);
 
-inputs.forEach(input => {
-  console.log(input);
-});
+// objects
+let ninja = {
+  name: 'mario',
+  belt: 'black',
+  age: 30
+}
+
+ninja.age = 40;
+ninja.name = 'yoshi';
+// ninja.age = '25'; // This will cause an error because 'age' is expected to be a number
+// ninja.skills = ['jumping', 'sneaking'];
+
+ninja = {
+  name: 'luigi',
+  belt: 'green',
+  age: 25,
+  // skills: ['jumping', 'running']
+}
