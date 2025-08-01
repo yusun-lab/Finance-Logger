@@ -1,6 +1,7 @@
 "use strict";
 // 10. Function Signatures
 // Function signatures define the types of parameters and return values for functions.
+
 let greet;
 // () => void
 // example 1
