@@ -1,33 +1,13 @@
 "use strict";
-let greet;
-// greet = 'Hello, World!';
-greet = () => {
-    console.log("Hello, World!");
+const logDetails = (uid, item) => {
+    console.log(`${item} has a uid of ${uid}`);
 };
-greet(); // Output: Hello, World!
-const add = (a, b) => {
-    console.log(a + b);
+logDetails(123, 'Mario'); // log output: Mario has a uid of 123
+const greet = (user) => {
+    console.log(`Hello ${user.name}, your uid is ${user.uid}`);
 };
-add(5, 10); // Output: 15
-// add(5, '10'); // Output: 510. Error: Argument of type 'string' is not assignable to parameter of type 'number'.
-const add2 = (a, b, c) => {
-    console.log(a + b);
-    console.log(c); // Output: undefined if c is not provided  
+greet({ name: 'Luigi', uid: 567 }); // log output: Hello Luigi, your uid is 567
+const greetAgain = (user) => {
+    console.log(`Hello ${user.name}, your uid is ${user.uid}`);
 };
-add2(5, 10);
-const add3 = (a, b, c = 10) => {
-    console.log(a + b);
-    console.log(c); // Output: 10 if c is not provided
-};
-add3(5, 10); // Output: 15 and 10
-add3(5, 10, 20); // Output: 15 and 20
-add3(5, 10, '20'); // Output: 15 and '20'
-const minus = (a, b) => {
-    return a - b;
-};
-let result = minus(10, 3); // result is of type number
-console.log(result); // Output: 7
-// result = 'something else'; // Error: Type 'string' is not assignable to type 'number'.
-const minus2 = (a, b) => {
-    return a - b;
-};
+greetAgain({ name: 'Yoshi', uid: 789 }); // log output: Hello Yoshi, your uid is 789
