@@ -1,13 +1,40 @@
 "use strict";
-const logDetails = (uid, item) => {
-    console.log(`${item} has a uid of ${uid}`);
+// 10. Function Signatures
+// Function signatures define the types of parameters and return values for functions.
+let greet;
+// () => void
+// example 1
+let greet1;
+greet1 = (name, greeting) => {
+    console.log(`${name} says ${greeting}`);
 };
-logDetails(123, 'Mario'); // log output: Mario has a uid of 123
-const greet = (user) => {
-    console.log(`Hello ${user.name}, your uid is ${user.uid}`);
+// greet1 = (name: string, greeting: number) => {
+//   console.log(`${name} says ${greeting}`);
+// }; // This will cause an error because the second parameter is not a string
+// example 2
+let calc;
+calc = (numOne, num2, action) => {
+    if (action === 'add') {
+        return numOne + num2;
+    }
+    else {
+        return numOne - num2;
+    }
 };
-greet({ name: 'Luigi', uid: 567 }); // log output: Hello Luigi, your uid is 567
-const greetAgain = (user) => {
-    console.log(`Hello ${user.name}, your uid is ${user.uid}`);
+// let calc2: (x: number, y: number, c: string) => number;
+// calc2 = (numOne: boolean, num2: string, action: string) => {
+//   if (action === 'add') {
+//     return numOne + num2;
+//   } else {
+//     return numOne - num2;
+//   }
+// }
+// example 3
+let logDetails;
+logDetails = (ninja) => {
+    console.log(`${ninja.name} is ${ninja.age} years old`);
 };
-greetAgain({ name: 'Yoshi', uid: 789 }); // log output: Hello Yoshi, your uid is 789
+// let logDetails1: (obj: { name: string, age: number,}) => void;
+// logDetails = (ninja: { name: string, age: boolean}) => {
+//   console.log(`${ninja.name} is ${ninja.age} years old`);
+// } // This will cause an error because age is not a number
