@@ -1,29 +1,31 @@
-// 11. The Dom & tofrom Casting --- Dom和类型转换
+// 12 Classes
 
-const anchor = document.querySelector("a");
+class Invoice {
+  client: string;
+  details: string;
+  amount: number;
 
-// console.log(anchor.href); // Error: 'anchor' is possibly 'null'.
-console.log(anchor?.href);
+  constructor(c: string, d: string, a: number) {
+    this.client = c;
+    this.details = d;
+    this.amount = a;
+  }
 
-if (anchor) {
-  console.log(anchor.href);
+  format() {
+    return `${this.client} owes £${this.amount} for ${this.details}`;
+  }
 }
 
-const anchor2 = document.querySelector("a")!;
-console.log(anchor2.href);
+const invOne = new Invoice("Mario", "work on the mario website", 300);
+const invTwo = new Invoice("Luigi", "work on the luigi website", 200);
 
-const form = document.querySelector("form")!;
-const form2 = document.querySelector(".new-item-form") as HTMLFormElement;
-console.log(form2.children);
+console.log(invOne, invTwo);
 
-// inputs
-const type = document.querySelector("#type") as HTMLSelectElement;
-const tofrom = document.querySelector("#tofrom") as HTMLInputElement;
-const details = document.querySelector("#details") as HTMLInputElement;
-const amount = document.querySelector("#amount") as HTMLInputElement;
+let invoices: Invoice[] = [];
+invoices.push(invOne);
+invoices.push(invTwo);
 
-form2.addEventListener("submit", (e: Event) => {
-  e.preventDefault();
+invOne.client = "Yoshi";
+invTwo.amount = 500;
 
-  console.log(type.value, tofrom.value, details.value, amount.valueAsNumber);
-});
+console.log(invoices);
