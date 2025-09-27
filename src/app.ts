@@ -1,49 +1,50 @@
-// 15. Interfaces
-// interfaces are used to define the structure of an object
-// they are not compiled to javascript
-// they are used for type checking
-
-interface IsPerson {
-  name: string;
-  age: number;
-  speak(a: string): void;
-  spend(a: number): number;
-}
-
-const me: IsPerson = {
-  name: "shaun",
-  age: 30,
-  speak(text: string): void {
-    console.log(text);
-  },
-  spend(amount: number): number {
-    console.log("I spent", amount);
-    return amount;
-  },
-  // skills: ["html", "css", "js"] // Error: Object literal may only specify known properties, and 'skills' does not exist in type 'IsPerson'
-};
-
-// let smoeone: IsPerson;
-
-const greetPerson = (person: IsPerson) => {
-  console.log("hello", person.name);
-};
-
-// greetPerson({ name: "shaun" }); // Error: Property 'age' is missing in type '{ name: string; }' but required in type 'IsPerson'
-
-greetPerson(me); // works
-
-console.log(me);
+// 16. Interfaces with Classes
+// Interface - a custom type
 
 import { Invoice } from "./Classes/Invoice.js";
+import { Payment } from "./Classes/Payment.js";
+import { HasFormatter } from "./Interfaces/HasFormatter.js";
 
-const invOne = new Invoice("Mario", "work on the mario website", 300);
-const invTwo = new Invoice("Luigi", "work on the luigi website", 200);
+// let docOne: HasFormatter;
+// let docTwo: HasFormatter;
 
-let invoices: Invoice[] = [];
-invoices.push(invOne);
-invoices.push(invTwo);
+// docOne = new Invoice("yoshi", "web work", 250);
+// docTwo = new Payment("mario", "plumbing work", 200);
 
-invoices.forEach((inv) => {
-  console.log(inv.client, inv.amount, inv.format());
+// let docs: HasFormatter[] = [];
+// docs.push(docOne);
+// docs.push(docTwo);
+
+// console.log(docs);
+// ------------------------------------------------------------
+// const invOne = new Invoice("Mario", "work on the mario website", 300);
+// const invTwo = new Invoice("Luigi", "work on the luigi website", 200);
+
+// let invoices: Invoice[] = [];
+// invoices.push(invOne);
+// invoices.push(invTwo);
+
+// invoices.forEach((inv) => {
+//   console.log(inv.client, inv.amount, inv.format());
+// });
+
+const form = document.querySelector(".new-item-form") as HTMLFormElement;
+
+// inputs
+const type = document.querySelector("#type") as HTMLSelectElement;
+const tofrom = document.querySelector("#tofrom") as HTMLInputElement;
+const details = document.querySelector("#details") as HTMLInputElement;
+const amount = document.querySelector("#amount") as HTMLInputElement;
+
+form.addEventListener("submit", (e: Event) => {
+  e.preventDefault();
+
+  let doc: HasFormatter;
+
+  if (type.value === "invoice") {
+    doc = new Invoice(tofrom.value, details.value, amount.valueAsNumber);
+  } else {
+    doc = new Payment(tofrom.value, details.value, amount.valueAsNumber);
+  }
+  console.log(doc);
 });

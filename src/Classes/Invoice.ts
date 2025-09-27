@@ -1,4 +1,6 @@
-export class Invoice {
+import { HasFormatter } from "../Interfaces/HasFormatter";
+
+export class Invoice implements HasFormatter {
   constructor(
     readonly client: string,
     private details: string,
