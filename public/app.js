@@ -1,4 +1,4 @@
-// 18. Generics
+// 19. Enums
 import { Invoice } from "./Classes/Invoice.js";
 import { Payment } from "./Classes/Payment.js";
 import { ListTemplate } from "./Classes/ListTemplate.js";
@@ -22,24 +22,23 @@ form.addEventListener("submit", (e) => {
     }
     list.render(doc, type.value, "end");
 });
-// Generics
-const addUID = (obj) => {
-    let uid = Math.floor(Math.random() * 100);
-    return Object.assign(Object.assign({}, obj), { uid });
-};
-let docOne = addUID({ name: "yoshi", age: 40 });
-// let docTwo = addUID("hello"); // Error: Argument of type 'string' is not assignable to parameter of type 'object'.
-console.log(docOne);
-console.log(docOne.name); // Property 'name' does not exist on type '{ uid: number; }'. To fix this we use Generics
-console.log(docOne.age);
-const docThree = {
+// Enums - перечисления
+var ResourceType;
+(function (ResourceType) {
+    ResourceType[ResourceType["BOOK"] = 0] = "BOOK";
+    ResourceType[ResourceType["AUTHOR"] = 1] = "AUTHOR";
+    ResourceType[ResourceType["FILM"] = 2] = "FILM";
+    ResourceType[ResourceType["DIRECTOR"] = 3] = "DIRECTOR";
+    ResourceType[ResourceType["PERSON"] = 4] = "PERSON";
+})(ResourceType || (ResourceType = {}));
+const docOne = {
     uid: 1,
-    resourceName: "person",
-    data: { name: "shaun" },
+    resourceType: ResourceType.BOOK,
+    data: { name: "name of the wind" },
 };
-const docFour = {
-    uid: 2,
-    resourceName: "shoppingList",
-    data: ["bread", "milk", "toilet roll"],
+const docTwo = {
+    uid: 10,
+    resourceType: ResourceType.PERSON,
+    data: { name: "yoshi" },
 };
-console.log(docThree, docFour);
+console.log(docOne, docTwo);

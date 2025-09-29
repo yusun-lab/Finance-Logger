@@ -1,4 +1,4 @@
-// 18. Generics
+// 19. Enums
 
 import { Invoice } from "./Classes/Invoice.js";
 import { Payment } from "./Classes/Payment.js";
@@ -31,36 +31,31 @@ form.addEventListener("submit", (e: Event) => {
   list.render(doc, type.value, "end");
 });
 
-// Generics
-const addUID = <T extends { name: string }>(obj: T) => {
-  let uid = Math.floor(Math.random() * 100);
-  return { ...obj, uid };
-};
+// Enums - перечисления
+enum ResourceType {
+  BOOK, // 0
+  AUTHOR, // 1
+  FILM, // 2
+  DIRECTOR, // 3
+  PERSON, // 4
+}
 
-let docOne = addUID({ name: "yoshi", age: 40 });
-// let docTwo = addUID("hello"); // Error: Argument of type 'string' is not assignable to parameter of type 'object'.
-
-console.log(docOne);
-console.log(docOne.name); // Property 'name' does not exist on type '{ uid: number; }'. To fix this we use Generics
-console.log(docOne.age);
-
-// with interfaces
 interface Resource<T> {
   uid: number;
-  resourceName: string;
+  resourceType: ResourceType;
   data: T;
 }
 
-const docThree: Resource<object> = {
+const docOne: Resource<object> = {
   uid: 1,
-  resourceName: "person",
-  data: { name: "shaun" },
+  resourceType: ResourceType.BOOK,
+  data: { name: "name of the wind" },
 };
 
-const docFour: Resource<string[]> = {
-  uid: 2,
-  resourceName: "shoppingList",
-  data: ["bread", "milk", "toilet roll"],
+const docTwo: Resource<object> = {
+  uid: 10,
+  resourceType: ResourceType.PERSON,
+  data: { name: "yoshi" },
 };
 
-console.log(docThree, docFour);
+console.log(docOne, docTwo);
