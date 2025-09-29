@@ -1,4 +1,4 @@
-// 19. Enums
+// 20. Tuples - кортежи - 元组
 
 import { Invoice } from "./Classes/Invoice.js";
 import { Payment } from "./Classes/Payment.js";
@@ -20,42 +20,33 @@ const list = new ListTemplate(ul);
 form.addEventListener("submit", (e: Event) => {
   e.preventDefault();
 
+  let values: [string, string, number];
+  values = [tofrom.value, details.value, amount.valueAsNumber];
+
   let doc: HasFormatter;
 
   if (type.value === "invoice") {
-    doc = new Invoice(tofrom.value, details.value, amount.valueAsNumber);
+    doc = new Invoice(...values);
   } else {
-    doc = new Payment(tofrom.value, details.value, amount.valueAsNumber);
+    doc = new Payment(...values);
   }
 
   list.render(doc, type.value, "end");
 });
 
-// Enums - перечисления
-enum ResourceType {
-  BOOK, // 0
-  AUTHOR, // 1
-  FILM, // 2
-  DIRECTOR, // 3
-  PERSON, // 4
-}
+// tuples
 
-interface Resource<T> {
-  uid: number;
-  resourceType: ResourceType;
-  data: T;
-}
+let arr = ["ryu", 25, true];
+arr[0] = false;
+arr[1] = "yoshi";
+arr = [30, false, "yoshi"];
 
-const docOne: Resource<object> = {
-  uid: 1,
-  resourceType: ResourceType.BOOK,
-  data: { name: "name of the wind" },
-};
+let tup: [string, number, boolean] = ["ryu", 25, true];
+tup[0] = "ken";
+tup[1] = 30;
+// tup[1] = false; // error
+// tup = [false, 'ken', 30]
 
-const docTwo: Resource<object> = {
-  uid: 10,
-  resourceType: ResourceType.PERSON,
-  data: { name: "yoshi" },
-};
-
-console.log(docOne, docTwo);
+// let student: [string, number];
+// student = ["chun-li", 223423];
+// // student = [223423, 'chun-li'] // error
