@@ -1,4 +1,3 @@
-// 20. Tuples - кортежи - 元组
 import { Invoice } from "./Classes/Invoice.js";
 import { Payment } from "./Classes/Payment.js";
 import { ListTemplate } from "./Classes/ListTemplate.js";
@@ -24,16 +23,3 @@ form.addEventListener("submit", (e) => {
     }
     list.render(doc, type.value, "end");
 });
-// tuples
-let arr = ["ryu", 25, true];
-arr[0] = false;
-arr[1] = "yoshi";
-arr = [30, false, "yoshi"];
-let tup = ["ryu", 25, true];
-tup[0] = "ken";
-tup[1] = 30;
-// tup[1] = false; // error
-// tup = [false, 'ken', 30]
-// let student: [string, number];
-// student = ["chun-li", 223423];
-// // student = [223423, 'chun-li'] // error
